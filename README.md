@@ -1,6 +1,6 @@
-# Bear Club Collective
+# The Bear Club & Friends Collective
 
-Landing page for Bear Club Collective, a Core Home brand of figural character tumblers.
+Landing page for The Bear Club & Friends Collective (bearclubcollective.com), a Core Home brand of figural character tumblers.
 A static one-page site in `public/`, served by a Cloudflare Worker (`src/worker.mjs`).
 
 ## Deploys
