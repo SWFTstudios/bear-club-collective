@@ -6,6 +6,7 @@
 <title>Bear Club Collective</title>
 <meta name="claude:search" content="A one-page brand landing page for Bear Club Collective, a line of figural character tumblers shaped like puppies, bears and a duck bear. Visitors watch the pups bob in a pool hero, switch tumbler colors, browse the full lineup with item numbers, and send an inquiry to the sales team through a contact form beside a club membership card. Bright pool-party pastels with a rounded, playful wordmark, like a kids' clubhouse or a toy brand site.">
 <meta name="description" content="Bear Club Collective makes figural glass and plastic tumblers with lids and straws: Sunny Pup, Bandana Dog and bear tumblers.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 48 48%22%3E%3Ccircle cx=%2211%22 cy=%2212%22 r=%228%22 fill=%22%231f2a4a%22/%3E%3Ccircle cx=%2237%22 cy=%2212%22 r=%228%22 fill=%22%231f2a4a%22/%3E%3Ccircle cx=%2224%22 cy=%2227%22 r=%2218%22 fill=%22%231f2a4a%22/%3E%3Cellipse cx=%2224%22 cy=%2232%22 rx=%228%22 ry=%226%22 fill=%22%23ffe07a%22/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -131,7 +132,10 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 form{display:grid;gap:16px;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:8px 8px 0 var(--sun)}
 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
 label{display:grid;gap:6px;font:600 15px Fredoka,sans-serif}
-label small{font:400 13px Nunito,sans-serif;color:var(--ink2)}
+label small{font:400 13px Nunito,sans-serif;color:var(--ink2);margin-left:6px}
+label .lt{display:block}
+.testbar{display:none;background:var(--pink);color:#fff;text-align:center;font:600 15px Fredoka,sans-serif;padding:8px 16px}
+.testbar.on{display:block}
 input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);border:2px solid #1f2a4a40;border-radius:14px;padding:12px 14px;background:var(--paper);width:100%;min-height:48px}
 textarea{min-height:130px;resize:vertical}
 input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 4px #ff5d9333}
@@ -149,11 +153,12 @@ footer .ph{background:transparent;color:#ffd0e0}
 .js .reveal.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
 @media(max-width:860px){.line,.contact .wrap{grid-template-columns:minmax(0,1fr)}.line .stage{order:-1}.facts .wrap,.bears{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:600px){nav ul{display:none}.row{grid-template-columns:minmax(0,1fr)}.bear{grid-template-columns:90px minmax(0,1fr)}.bear img{width:90px;height:112px}.pup:nth-child(4){display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .pic{height:140px}.card img{height:124px}.sun{width:160px;height:160px}}
+@media(max-width:600px){.clubcard{max-width:280px;margin:20px auto 24px}.clubcard .top{font-size:15px}.clubcard .mid b{font-size:20px}nav ul{display:none}.row{grid-template-columns:minmax(0,1fr)}.bear{grid-template-columns:90px minmax(0,1fr)}.bear img{width:90px;height:112px}.pup:nth-child(4){display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .pic{height:140px}.card img{height:124px}.sun{width:160px;height:160px}}
 </style>
 <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<div class="testbar" id="testbar">Test mode: this form sends to the test address, not to sales.</div>
 
 <nav aria-label="Main">
   <div class="wrap">
@@ -281,11 +286,11 @@ footer .ph{background:transparent;color:#ffd0e0}
     <form id="form" novalidate class="reveal">
       <div class="row">
         <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
-        <label>Company <small>Optional</small><input name="company" id="f-company" autocomplete="organization"></label>
+        <label><span class="lt">Company<small>Optional</small></span><input name="company" id="f-company" autocomplete="organization"></label>
       </div>
       <div class="row">
         <label>Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
-        <label>Phone <small>Optional</small><input name="phone" id="f-phone" type="tel" autocomplete="tel"></label>
+        <label><span class="lt">Phone<small>Optional</small></span><input name="phone" id="f-phone" type="tel" autocomplete="tel"></label>
       </div>
       <label>What's this about?
         <select name="topic" id="f-topic">
@@ -378,6 +383,9 @@ footer .ph{background:transparent;color:#ffd0e0}
   // If email sending isn't available, the visitor gets a ready-made email to send themselves.
   const SALES_EMAIL='sales@corehome.com';
   const form=document.getElementById('form'),err=document.getElementById('err'),done=document.getElementById('done'),btn=form.querySelector('button[type=submit]');
+  // Test mode: open the page with ?testkey=YOUR_KEY and the Worker sends the inquiry to INQUIRY_TEST_TO instead of sales.
+  const testKey=new URLSearchParams(location.search).get('testkey')||'';
+  if(testKey)document.getElementById('testbar').classList.add('on');
   const fallback=(d,subject)=>{
     const body='Name: '+d.name+'\n'+(d.company?'Company: '+d.company+'\n':'')+'Email: '+d.email+'\n'+(d.phone?'Phone: '+d.phone+'\n':'')+'\n'+d.message;
     const href='mailto:'+SALES_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
@@ -394,8 +402,8 @@ footer .ph{background:transparent;color:#ffd0e0}
     const subject='Bear Club Collective inquiry: '+d.topic;
     btn.disabled=true;
     try{
-      const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
-      if(!r.ok)throw 0;
+      const r=await fetch('/api/inquiry',{method:'POST',headers:Object.assign({'Content-Type':'application/json'},testKey?{'X-Test-Key':testKey}:{}),body:JSON.stringify(d)});
+      if(!r.ok){if(testKey){err.textContent='Test send failed ('+r.status+'). Check the test key and test address in Cloudflare.';return}throw 0}
       form.reset();done.textContent='Thanks! Your message is on its way to our team.';done.classList.add('show');
     }catch(_){fallback(d,subject)}
     finally{btn.disabled=false}

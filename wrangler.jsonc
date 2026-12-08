@@ -15,6 +15,11 @@
     // switch to an @bearclubcollective.com address once that domain is onboarded.
     "INQUIRY_FROM": "inquiries@swftstudios.com"
   },
+  // Test mode: set INQUIRY_TEST_TO (your own address) as a variable and INQUIRY_TEST_KEY as a secret
+  // in the Cloudflare dashboard. Then open the site with ?testkey=<INQUIRY_TEST_KEY> to send a test
+  // inquiry to INQUIRY_TEST_TO instead of sales. /api/health shows whether sending is set up.
+  // Keep "keep_vars": true so dashboard-only variables survive deploys.
+  "keep_vars": true,
   // Cloudflare Email Service binding used to send the inquiry emails.
   "send_email": [{ "name": "EMAIL" }],
   "observability": { "enabled": true }
