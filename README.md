@@ -1,0 +1,23 @@
+# Bear Club Collective
+
+Landing page for Bear Club Collective, a Core Home brand of figural character tumblers.
+A static one-page site in `public/`, served by a Cloudflare Worker (`src/worker.mjs`).
+
+## Deploys
+
+Pushing to `main` deploys automatically through Cloudflare Workers Builds
+(Worker name `bear-club-collective`).
+
+## Contact form
+
+The form posts to `/api/inquiry`. The Worker emails each inquiry to `INQUIRY_TO`
+(sales@corehome.com) from `INQUIRY_FROM` using the Cloudflare Email Service `send_email`
+binding, with Reply-To set to the visitor. Both are set in `wrangler.jsonc`.
+If sending isn't available, the page offers the visitor a pre-filled email to sales instead.
+
+## Local development
+
+```
+npm install
+npm run dev
+```

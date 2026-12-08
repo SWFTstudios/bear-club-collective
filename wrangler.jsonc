@@ -1,0 +1,21 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "bear-club-collective",
+  "main": "src/worker.mjs",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./public",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "vars": {
+    // Contact form emails go here (comma-separated list allowed).
+    "INQUIRY_TO": "sales@corehome.com",
+    // Must be on a domain onboarded to Cloudflare Email Sending. swftstudios.com for now;
+    // switch to an @bearclubcollective.com address once that domain is onboarded.
+    "INQUIRY_FROM": "inquiries@swftstudios.com"
+  },
+  // Cloudflare Email Service binding used to send the inquiry emails.
+  "send_email": [{ "name": "EMAIL" }],
+  "observability": { "enabled": true }
+}

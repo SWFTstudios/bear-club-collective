@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bear Club Collective</title>
+<meta name="claude:search" content="A one-page brand landing page for Bear Club Collective, a line of figural character tumblers shaped like puppies, bears and a duck bear. Visitors watch the pups bob in a pool hero, switch tumbler colors, browse the full lineup with item numbers, and send an inquiry to the sales team through a contact form beside a club membership card. Bright pool-party pastels with a rounded, playful wordmark, like a kids' clubhouse or a toy brand site.">
+<meta name="description" content="Bear Club Collective makes figural glass and plastic tumblers with lids and straws: Sunny Pup, Bandana Dog and bear tumblers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, bright, a little silly, like a kids' club with good taste
+   IDEA: a poolside clubhouse; the tumblers are the members, in caps, floats and bandanas
+   PICTURE: the four Sunny Pups bobbing in a pool with rising bubbles, nudged by the cursor
+   COLOUR and TYPE: butter yellow field, pool blue band, flamingo pink accent, ink navy text; Fredoka + Nunito
+   LAYOUT: nav, hero poster, marquee, two product lines with color pickers, bears, full lineup, facts, club card + form, footer */
+:root{color-scheme:light;--sun:#ffe07a;--sun2:#fff3c4;--pool:#4fb6f0;--pool2:#d9f1ff;--pink:#ff5d93;--ink:#1f2a4a;--ink2:#4a5574;--paper:#fffdf6;--line:#1f2a4a1f;--tint:#d9f1ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.logo{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(40px,6.4vw,78px);font-weight:700}
+h2{font-size:clamp(32px,4vw,48px);font-weight:600}
+h3{font-size:24px;font-weight:600}
+p{margin:0 0 1em}
+a{color:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,96px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;font:600 17px Fredoka,sans-serif;text-decoration:none;border:2px solid var(--ink);cursor:pointer;background:var(--ink);color:#fff;box-shadow:0 4px 0 var(--pink);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 var(--pink)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--pink)}
+.btn.ghost{background:#fff;color:var(--ink);box-shadow:0 4px 0 var(--ink)}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+.ph{border:2px dashed var(--pink);background:#fff0f5;color:#a3164a;border-radius:10px;padding:10px 14px;font-size:14px;line-height:1.45}
+.preview{background:var(--ink);color:#fff;text-align:center;font-size:14px;padding:8px 16px}
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--ink)}
+nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;text-decoration:none;margin-right:auto}
+.logo svg{width:42px;height:42px;flex:none;transition:transform .3s}
+.logo:hover svg{transform:rotate(-12deg) scale(1.08)}
+nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font:600 16px Fredoka,sans-serif}
+nav ul a{text-decoration:none;padding:10px 0;background:linear-gradient(var(--pink),var(--pink)) 0 85%/0 3px no-repeat;transition:background-size .2s}
+nav ul a:hover{background-size:100% 3px}
+nav .btn{min-height:44px;padding:0 18px;font-size:16px}
+/* hero */
+.hero{background:var(--sun);position:relative;padding-bottom:0;overflow:hidden}
+.hero .wrap{display:grid;gap:22px;text-align:center;justify-items:center;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 16px 4px 6px;font:600 15px Fredoka,sans-serif}
+.badge b{background:var(--pink);color:#fff;border-radius:999px;padding:2px 10px;font-weight:600}
+.hero h1 span{display:inline-block;color:var(--ink);background:#fff;border:3px solid var(--ink);border-radius:20px;padding:0 .18em;transform:rotate(-2deg);box-shadow:5px 5px 0 var(--pink)}
+.hero p.lede{font-size:clamp(18px,2vw,21px);max-width:620px;color:var(--ink2)}
+.ctas{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.sun{position:absolute;right:-60px;top:-60px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#fff6c9 0 40%,transparent 41%),repeating-conic-gradient(#ffd24d 0 10deg,transparent 10deg 20deg);opacity:.8;animation:spin 60s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pool{position:relative;margin:clamp(16px,3vw,40px) calc(-1*max(5vw,16px)) 0;height:clamp(230px,34vw,440px)}
+.pool svg.water{position:absolute;left:0;right:0;bottom:0;width:100%;height:46%}
+.bubbles span{position:absolute;bottom:0;width:var(--s);height:var(--s);border-radius:50%;border:2px solid #ffffffcc;background:#ffffff33;left:var(--x);animation:rise var(--d) linear infinite;animation-delay:var(--w);opacity:0}
+@keyframes rise{10%{opacity:1}80%{opacity:.8}100%{transform:translateY(-200px) translateX(12px);opacity:0}}
+.pups{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-end;padding:0 4vw 2%}
+.pup{flex:none;width:clamp(120px,22vw,300px);margin:0 -1.2vw;transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.pup:nth-child(2){width:clamp(110px,20vw,272px)}.pup:nth-child(3){width:clamp(116px,21vw,286px)}.pup:nth-child(4){width:clamp(106px,19.5vw,262px)}
+.pup img{display:block;width:100%;height:auto;filter:drop-shadow(0 18px 18px #1f2a4a33);animation:bob 4s ease-in-out infinite}
+.pup:nth-child(2) img{animation-delay:-1s}.pup:nth-child(3) img{animation-delay:-2s}.pup:nth-child(4) img{animation-delay:-3s}
+.pup:hover{transform:translateY(-22px) rotate(-4deg)!important}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1.5deg)}}
+.poolfoot{background:var(--pool);height:clamp(24px,4vw,48px);margin:0 calc(-1*max(5vw,16px))}
+/* marquee */
+.marquee{background:var(--ink);color:#fff;overflow:hidden;border-block:2px solid var(--ink)}
+.track{display:flex;width:max-content;animation:slide 32s linear infinite}
+.track span{font:600 clamp(18px,2.2vw,26px) Fredoka,sans-serif;padding:14px 22px;white-space:nowrap}
+.track span::after{content:"";display:inline-block;width:.55em;height:.55em;border-radius:50%;background:var(--pink);margin-left:44px;vertical-align:middle}
+.track span:nth-child(3n+2)::after{background:var(--sun)}
+.track span:nth-child(3n)::after{background:var(--pool)}
+.marquee:hover .track{animation-play-state:paused}
+@keyframes slide{to{transform:translateX(-50%)}}
+/* collection */
+.intro{display:grid;gap:12px;max-width:720px;margin-bottom:clamp(28px,4vw,48px)}
+.intro p{color:var(--ink2);margin:0}
+.line{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center;padding:clamp(24px,3vw,40px) 0;border-top:2px solid var(--line)}
+.stage{border-radius:32px;aspect-ratio:1/1;position:relative;overflow:hidden;background:var(--tint);transition:background-color .5s;border:2px solid var(--ink)}
+.stage::before{content:"";position:absolute;left:50%;bottom:8%;width:46%;height:8%;transform:translateX(-50%);border-radius:50%;background:#1f2a4a22;filter:blur(6px)}
+.stage::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 20%,#ffffff99 0 8%,transparent 9%),radial-gradient(circle at 82% 30%,#ffffff77 0 5%,transparent 6%),radial-gradient(circle at 72% 78%,#ffffff66 0 4%,transparent 5%);pointer-events:none}
+.stage img{position:absolute;inset:6%;width:88%;height:88%;object-fit:contain;filter:drop-shadow(0 16px 16px #1f2a4a2e);z-index:1;transition:transform .5s cubic-bezier(.3,1.6,.5,1)}
+.stage:hover img{transform:translateY(-8px) rotate(2deg)}
+.stage img.pop{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@keyframes pop{0%{transform:scale(.8) rotate(-6deg);opacity:0}100%{transform:none;opacity:1}}
+.tag{position:absolute;top:16px;left:16px;z-index:2;background:#fff;border:2px solid var(--ink);border-radius:999px;padding:4px 14px;font:600 15px Fredoka,sans-serif}
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;border:2px solid var(--line);background:#fff;font:600 15px Fredoka,sans-serif;color:var(--ink);cursor:pointer;transition:transform .15s,border-color .15s}
+.filters .chip{padding:0 18px}
+.chip:hover{transform:translateY(-2px)}
+.chip i{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);transition:transform .2s}
+.chip[aria-pressed=true]{border-color:var(--ink)}
+.chip[aria-pressed=true] i{transform:scale(1.15)}
+.spec{font-size:15px;color:var(--ink2);border-top:1px dashed var(--line);padding-top:12px;margin-top:8px}
+.spec b{color:var(--ink)}
+.sku{font-size:14px;color:var(--ink2)}
+.bears{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:8px}
+.bear{background:var(--sun2);border:2px solid var(--ink);border-radius:24px;padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;transition:transform .2s}
+.bear:hover{transform:rotate(-1deg) translateY(-4px)}
+.bear img{width:120px;height:150px;object-fit:contain;background:#fff;border-radius:16px;padding:6px}
+/* lineup */
+.lineup{background:var(--pool2)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.card{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:14px 14px 16px;text-align:center;transition:transform .25s cubic-bezier(.3,1.6,.5,1),box-shadow .25s}
+.card:hover{transform:translateY(-6px) rotate(-1.5deg);box-shadow:6px 8px 0 var(--ink)}
+.card .pic{height:170px;display:grid;place-items:center;border-radius:14px;background:var(--c,var(--sun2));margin-bottom:10px;overflow:hidden}
+.card img{height:150px;width:auto;max-width:100%;object-fit:contain}
+.card h3{font-size:18px;margin-bottom:2px}
+.card p{margin:0;font-size:13px;color:var(--ink2)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px}
+.card[hidden]{display:none}
+/* facts */
+.facts{background:var(--pool);color:var(--ink)}
+.facts .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.fact{background:#fff;border:2px solid var(--ink);border-radius:24px;padding:24px;box-shadow:6px 6px 0 var(--ink)}
+.fact svg{width:44px;height:44px;margin-bottom:10px}
+.fact h3{margin-bottom:8px}
+.fact p{margin:0;color:var(--ink2)}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:start}
+.clubcard{margin:28px 0;aspect-ratio:1.6/1;max-width:420px;border-radius:22px;background:linear-gradient(135deg,var(--pink),#ff9dbd 55%,var(--sun));border:2px solid var(--ink);padding:20px 22px;color:var(--ink);position:relative;overflow:hidden;box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}
+.clubcard:hover{transform:rotate(0) scale(1.02)}
+.clubcard .top{display:flex;align-items:center;gap:10px;font:700 18px Fredoka,sans-serif;position:relative}
+.clubcard .top svg{width:38px;height:38px}
+.clubcard .mid{position:absolute;left:22px;bottom:20px;font:600 14px Fredoka,sans-serif;line-height:1.3}
+.clubcard .mid b{display:block;font-size:24px}
+.clubcard .stripe{position:absolute;right:-30px;top:0;bottom:0;width:120px;background:repeating-linear-gradient(90deg,#fff8 0 14px,transparent 14px 28px);transform:skewX(-12deg)}
+form{display:grid;gap:16px;background:#fff;border:2px solid var(--ink);border-radius:28px;padding:clamp(20px,3vw,36px);box-shadow:8px 8px 0 var(--sun)}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+label{display:grid;gap:6px;font:600 15px Fredoka,sans-serif}
+label small{font:400 13px Nunito,sans-serif;color:var(--ink2)}
+input,select,textarea{font:16px Nunito,sans-serif;color:var(--ink);border:2px solid #1f2a4a40;border-radius:14px;padding:12px 14px;background:var(--paper);width:100%;min-height:48px}
+textarea{min-height:130px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box-shadow:0 0 0 4px #ff5d9333}
+.err{color:#b4154b;font-size:14px;margin:0}
+.done{display:none;background:var(--pool2);border-radius:16px;padding:16px;font-size:15px}
+.done.show{display:block}
+.done a{font-weight:700}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+button[disabled]{opacity:.6;cursor:wait}
+footer{background:var(--ink);color:#fff;padding:40px max(5vw,16px)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:15px}
+footer .logo{font-size:20px;margin:0}
+footer .ph{background:transparent;color:#ffd0e0}
+.js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.js .reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+@media(max-width:860px){.line,.contact .wrap{grid-template-columns:minmax(0,1fr)}.line .stage{order:-1}.facts .wrap,.bears{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){nav ul{display:none}.row{grid-template-columns:minmax(0,1fr)}.bear{grid-template-columns:90px minmax(0,1fr)}.bear img{width:90px;height:112px}.pup:nth-child(4){display:none}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card .pic{height:140px}.card img{height:124px}.sun{width:160px;height:160px}}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Bear Club Collective home">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#1f2a4a"/><circle cx="37" cy="12" r="8" fill="#1f2a4a"/><circle cx="24" cy="27" r="18" fill="#1f2a4a"/><circle cx="11" cy="12" r="3.5" fill="#ff5d93"/><circle cx="37" cy="12" r="3.5" fill="#ff5d93"/><ellipse cx="24" cy="32" rx="8" ry="6" fill="#ffe07a"/><circle cx="17" cy="24" r="2.2" fill="#fff"/><circle cx="31" cy="24" r="2.2" fill="#fff"/><ellipse cx="24" cy="30" rx="3" ry="2.2" fill="#1f2a4a"/></svg>
+      Bear Club Collective
+    </a>
+    <ul>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#lineup">Full lineup</a></li>
+      <li><a href="#why">Why you'll love them</a></li>
+    </ul>
+    <a class="btn" href="#contact">Contact us</a>
+  </div>
+</nav>
+
+<header class="band hero" id="top">
+  <div class="sun" aria-hidden="true"></div>
+  <div class="wrap">
+    <span class="badge"><b>New</b> Character tumblers with lids and straws</span>
+    <h1>Every cup deserves a little <span>character.</span></h1>
+    <p class="lede">Bear Club Collective makes figural tumblers shaped like puppies and bears, dressed in swim caps, ball caps and bandanas. Each one comes with its own lid and straw.</p>
+    <div class="ctas">
+      <a class="btn" href="#collection">Meet the club</a>
+      <a class="btn ghost" href="#contact">Get in touch</a>
+    </div>
+  </div>
+  <div class="pool" id="pool" aria-hidden="true">
+    <svg class="water" viewBox="0 0 1440 200" preserveAspectRatio="none"><path d="M0 60 C180 20 360 100 540 60 S900 20 1080 60 1300 90 1440 50 V200 H0Z" fill="#4fb6f0"/><path d="M0 96 C200 70 380 130 600 96 S980 70 1180 100 1360 110 1440 92" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/><path d="M0 140 C240 118 420 162 680 140 S1060 120 1260 146 1400 150 1440 138" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".45"/></svg>
+    <div class="bubbles" id="bubbles"></div>
+    <div class="pups">
+      <div class="pup" data-d="1.2"><img src="img/sunny-pink.webp" alt=""></div>
+      <div class="pup" data-d="-.8"><img src="img/sunny-yellow.webp" alt=""></div>
+      <div class="pup" data-d="1"><img src="img/sunny-blue.webp" alt=""></div>
+      <div class="pup" data-d="-1.4"><img src="img/sunny-green.webp" alt=""></div>
+    </div>
+  </div>
+  <div class="poolfoot"></div>
+</header>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<main>
+<section class="band" id="collection">
+  <div class="wrap">
+    <div class="intro reveal">
+      <h2>Meet the club</h2>
+      <p>Three families of tumblers, each with a personality of its own. Tap a color to dress them up.</p>
+    </div>
+
+    <article class="line sp reveal">
+      <div class="stage" id="spStage"><span class="tag">Glass</span><img id="spImg" src="img/sunny-pink.webp" alt="Pink Sunny Pup tumbler with swim cap, goggles and float ring"></div>
+      <div>
+        <h3>Sunny Pup Tumbler</h3>
+        <p>A clear glass puppy ready for the pool, with a swim cap lid, goggles, a striped float ring and a matching striped straw.</p>
+        <div class="chips" role="group" aria-label="Sunny Pup color" data-line="sp"></div>
+        <p class="sku" id="spSku">Item WM3393R</p>
+      </div>
+    </article>
+
+    <article class="line bd reveal">
+      <div>
+        <h3>Bandana Dog Tumbler</h3>
+        <p>The same clear glass pup in a ball cap and a tied bandana, with a candy-striped straw.</p>
+        <div class="chips" role="group" aria-label="Bandana Dog color" data-line="bd"></div>
+        <p class="sku" id="bdSku">Item WM3343R</p>
+      </div>
+      <div class="stage" id="bdStage"><span class="tag">Glass</span><img id="bdImg" src="img/bandana-183-purple-cap.webp" alt="Green Bandana Dog tumbler with lilac cap and green bandana"></div>
+    </article>
+
+    <article class="line reveal">
+      <div>
+        <h3>Bear tumblers</h3>
+        <p>Our namesake. Big 22 ounce plastic tumblers for everyday sipping.</p>
+      </div>
+      <div class="bears">
+        <div class="bear">
+          <img src="img/bear-figural-thumb.webp" alt="Figural Bear plastic tumbler with green knit-cap lid and striped straw">
+          <div><h3>Figural Bear</h3><p class="sku">22 oz plastic tumbler. Item DMW0077</p></div>
+        </div>
+        <div class="bear">
+          <img src="img/bear-duck-thumb.webp" alt="Duck Bear plastic tumbler with yellow knit-cap lid and striped straw">
+          <div><h3>Duck Bear</h3><p class="sku">22 oz plastic tumbler. Item DMW0078</p></div>
+        </div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="band lineup" id="lineup">
+  <div class="wrap">
+    <div class="intro reveal">
+      <h2>The full lineup</h2>
+      <p>Every member of the club, with item numbers for buyers.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filter the lineup" id="filters">
+      <button class="chip" data-f="all" aria-pressed="true">All 10</button>
+      <button class="chip" data-f="sp" aria-pressed="false">Sunny Pup</button>
+      <button class="chip" data-f="bd" aria-pressed="false">Bandana Dog</button>
+      <button class="chip" data-f="bear" aria-pressed="false">Bears</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band facts" id="why">
+  <div class="wrap">
+    <div class="fact reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M12 8h20l-3 30H15z" fill="#d9f1ff" stroke="#1f2a4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M14 18h16" stroke="#4fb6f0" stroke-width="3"/><circle cx="20" cy="26" r="2" fill="#fff" stroke="#1f2a4a"/><circle cx="25" cy="31" r="1.5" fill="#fff" stroke="#1f2a4a"/></svg><h3>Clear glass body</h3><p>The Sunny Pup and Bandana Dog are clear glass, so you can see every sip.</p></div>
+    <div class="fact reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><path d="M26 2l-4 16" stroke="#ff5d93" stroke-width="4" stroke-linecap="round"/><path d="M10 18c0-6 24-6 24 0z" fill="#ffe07a" stroke="#1f2a4a" stroke-width="2.5" stroke-linejoin="round"/><path d="M12 20h20l-2 20H14z" fill="#fff" stroke="#1f2a4a" stroke-width="2.5" stroke-linejoin="round"/></svg><h3>Lid and straw included</h3><p>Each glass pup comes with its own character lid and a striped straw.</p></div>
+    <div class="fact reveal"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="12" cy="12" r="6" fill="#1f2a4a"/><circle cx="32" cy="12" r="6" fill="#1f2a4a"/><circle cx="22" cy="24" r="15" fill="#ffe07a" stroke="#1f2a4a" stroke-width="2.5"/><circle cx="17" cy="21" r="2" fill="#1f2a4a"/><circle cx="27" cy="21" r="2" fill="#1f2a4a"/><path d="M14 32 L22 38 L30 32 Z" fill="#ff5d93" stroke="#1f2a4a" stroke-width="2"/></svg><h3>A character in every color</h3><p>Swim caps, ball caps, goggles, floats and bandanas. Collect the whole club.</p></div>
+  </div>
+</section>
+
+<section class="band contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <h2>Join the club</h2>
+      <p style="margin-top:16px;color:var(--ink2)">Interested in carrying Bear Club Collective, or have a question about a tumbler? Send us a note and our sales team will get back to you.</p>
+      <div class="clubcard" aria-hidden="true">
+        <div class="stripe"></div>
+        <div class="top"><svg viewBox="0 0 48 48"><circle cx="11" cy="12" r="8" fill="#1f2a4a"/><circle cx="37" cy="12" r="8" fill="#1f2a4a"/><circle cx="24" cy="27" r="18" fill="#1f2a4a"/><ellipse cx="24" cy="32" rx="8" ry="6" fill="#ffe07a"/><circle cx="17" cy="24" r="2.2" fill="#fff"/><circle cx="31" cy="24" r="2.2" fill="#fff"/><ellipse cx="24" cy="30" rx="3" ry="2.2" fill="#1f2a4a"/></svg>Bear Club Collective</div>
+        <div class="mid">Member since<b>2026</b></div>
+      </div>
+    </div>
+    <form id="form" novalidate class="reveal">
+      <div class="row">
+        <label>Name<input name="name" id="f-name" autocomplete="name" required></label>
+        <label>Company <small>Optional</small><input name="company" id="f-company" autocomplete="organization"></label>
+      </div>
+      <div class="row">
+        <label>Email<input name="email" id="f-email" type="email" autocomplete="email" required></label>
+        <label>Phone <small>Optional</small><input name="phone" id="f-phone" type="tel" autocomplete="tel"></label>
+      </div>
+      <label>What's this about?
+        <select name="topic" id="f-topic">
+          <option>Wholesale or retail inquiry</option>
+          <option>Sunny Pup Tumbler</option>
+          <option>Bandana Dog Tumbler</option>
+          <option>Bear tumblers</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label>Message<textarea name="message" id="f-message" required></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn" type="submit">Send message</button>
+      <div class="done" id="done" role="status"></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span class="logo">Bear Club Collective</span>
+    <span>&copy; 2026 Bear Club Collective. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+{
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lines={
+    sp:{img:'spImg',sku:'spSku',stage:'spStage',name:'Sunny Pup tumbler with swim cap, goggles and float ring',
+      c:[['Pink','#ff6fa3','#ffe0ec','img/sunny-pink.webp','WM3393R'],['Yellow','#ffd85c','#fff3c4','img/sunny-yellow.webp','WM3394R'],['Blue','#1f8fe0','#d9f1ff','img/sunny-blue.webp','WM3395R'],['Green','#3f9a7c','#dcf3ea','img/sunny-green.webp','WM3392R']]},
+    bd:{img:'bdImg',sku:'bdSku',stage:'bdStage',name:'Bandana Dog tumbler with ball cap and bandana',
+      c:[['Green','#9cb59a','#e9f1e4','img/bandana-183-purple-cap.webp','WM3343R'],['Red','#e0333f','#ffe3e3','img/bandana-182-blue-cap.webp','WM3344R'],['Yellow','#ffd36b','#fff3c4','img/bandana-181-pink-cap.webp','WM3345R'],['Blue','#9cc8ff','#e3efff','img/bandana-180-green-cap.webp','WM3346R']]}
+  };
+  for(const key in lines){
+    const L=lines[key],g=document.querySelector('.chips[data-line="'+key+'"]');
+    const img=document.getElementById(L.img),skuEl=document.getElementById(L.sku),stage=document.getElementById(L.stage);
+    g.innerHTML=L.c.map((c,i)=>'<button class="chip" data-i="'+i+'" aria-pressed="'+(i===0)+'"><i style="background:'+c[1]+'"></i>'+c[0]+'</button>').join('');
+    const set=(i,anim)=>{
+      const c=L.c[i];
+      g.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x.dataset.i==i));
+      img.src=c[3];img.alt=c[0]+' '+L.name;skuEl.textContent='Item '+c[4];stage.style.setProperty('--tint',c[2]);
+      if(anim&&!reduce){img.classList.remove('pop');void img.offsetWidth;img.classList.add('pop')}
+    };
+    g.addEventListener('click',e=>{const b=e.target.closest('.chip');if(b)set(+b.dataset.i,true)});
+    set(0,false);
+    L.c.forEach(c=>{const p=new Image();p.src=c[3]});
+  }
+
+  const items=[
+    ...lines.sp.c.map(c=>({f:'sp',n:c[0]+' Sunny Pup',sku:c[4],src:c[3],bg:c[2]})),
+    ...lines.bd.c.map(c=>({f:'bd',n:c[0]+' Bandana Dog',sku:c[4],src:c[3],bg:c[2]})),
+    {f:'bear',n:'Figural Bear',sku:'DMW0077',src:'img/bear-figural-thumb.webp',bg:'#fff3c4'},
+    {f:'bear',n:'Duck Bear',sku:'DMW0078',src:'img/bear-duck-thumb.webp',bg:'#fff3c4'}
+  ];
+  const grid=document.getElementById('grid');
+  grid.innerHTML=items.map(it=>'<div class="card" data-f="'+it.f+'"><div class="pic" style="--c:'+it.bg+'"><img loading="lazy" src="'+it.src+'" alt="'+it.n+' tumbler"></div><h3>'+it.n+'</h3><p>Item '+it.sku+'</p></div>').join('');
+  const filters=document.getElementById('filters');
+  filters.addEventListener('click',e=>{
+    const b=e.target.closest('.chip');if(!b)return;
+    filters.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));
+    grid.querySelectorAll('.card').forEach(c=>c.hidden=!(b.dataset.f==='all'||c.dataset.f===b.dataset.f));
+  });
+
+  const words=['Sunny Pup','Bandana Dog','Figural Bear','Duck Bear','Lid and straw included','Collect the whole club'];
+  document.getElementById('track').innerHTML=[...words,...words,...words,...words].map(w=>'<span>'+w+'</span>').join('');
+
+  if(!reduce){
+    document.getElementById('bubbles').innerHTML=Array.from({length:14},()=>{const s=6+Math.random()*14;return '<span style="--s:'+s.toFixed(1)+'px;--x:'+(4+Math.random()*92).toFixed(1)+'%;--d:'+(5+Math.random()*5).toFixed(1)+'s;--w:-'+(Math.random()*8).toFixed(1)+'s"></span>'}).join('');
+    const pool=document.getElementById('pool'),hero=pool.parentElement,pups=[...pool.querySelectorAll('.pup')];
+    let raf=0;
+    hero.addEventListener('pointermove',e=>{
+      if(raf||e.pointerType!=='mouse')return;
+      raf=requestAnimationFrame(()=>{raf=0;
+        const r=pool.getBoundingClientRect(),dx=(e.clientX-r.left)/r.width-.5;
+        pups.forEach(p=>{p.style.transform='translateX('+(dx*24*+p.dataset.d).toFixed(1)+'px)'});
+      });
+    });
+    hero.addEventListener('pointerleave',()=>pups.forEach(p=>p.style.transform=''));
+  }
+
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  }else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+
+  // Form: POSTs to /api/inquiry on this Worker, which emails sales@corehome.com.
+  // If email sending isn't available, the visitor gets a ready-made email to send themselves.
+  const SALES_EMAIL='sales@corehome.com';
+  const form=document.getElementById('form'),err=document.getElementById('err'),done=document.getElementById('done'),btn=form.querySelector('button[type=submit]');
+  const fallback=(d,subject)=>{
+    const body='Name: '+d.name+'\n'+(d.company?'Company: '+d.company+'\n':'')+'Email: '+d.email+'\n'+(d.phone?'Phone: '+d.phone+'\n':'')+'\n'+d.message;
+    const href='mailto:'+SALES_EMAIL+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body);
+    done.innerHTML='';
+    done.append('We couldn\'t send that just now. ');
+    const a=document.createElement('a');a.href=href;a.textContent='Email us instead';done.append(a,' at '+SALES_EMAIL+' and your note will be filled in for you.');
+    done.classList.add('show');
+  };
+  form.addEventListener('submit',async e=>{
+    e.preventDefault();err.textContent='';done.classList.remove('show');
+    const d=Object.fromEntries(new FormData(form));
+    if(!d.name.trim()||!d.message.trim()){err.textContent='Please add your name and a message.';return}
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email)){err.textContent='Please enter a valid email address.';return}
+    const subject='Bear Club Collective inquiry: '+d.topic;
+    btn.disabled=true;
+    try{
+      const r=await fetch('/api/inquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)});
+      if(!r.ok)throw 0;
+      form.reset();done.textContent='Thanks! Your message is on its way to our team.';done.classList.add('show');
+    }catch(_){fallback(d,subject)}
+    finally{btn.disabled=false}
+  });
+}
+</script>
+</body>
+</html>
