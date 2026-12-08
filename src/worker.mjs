@@ -9,9 +9,30 @@ export default {
   async fetch(request, env) {
     const url = new URL(request.url);
     if (url.pathname === '/api/inquiry') return handleInquiry(request, env);
+    if (url.pathname === '/api/health') return health(env);
     return env.ASSETS.fetch(request);
   },
 };
+
+// Read-only check that the form can send, without sending anything.
+function health(env) {
+  return json({
+    email_binding: !!(env.EMAIL && typeof env.EMAIL.send === 'function'),
+    to_set: !!env.INQUIRY_TO,
+    from_set: !!env.INQUIRY_FROM,
+    test_mode_ready: !!(env.INQUIRY_TEST_TO && env.INQUIRY_TEST_KEY),
+  });
+}
+
+// Test mode: a request whose X-Test-Key header matches the INQUIRY_TEST_KEY secret is sent to
+// INQUIRY_TEST_TO instead of INQUIRY_TO, so the form can be checked without emailing sales.
+async function isTest(request, env) {
+  const key = request.headers.get('x-test-key') || '';
+  if (!key || !env.INQUIRY_TEST_KEY || !env.INQUIRY_TEST_TO) return false;
+  const enc = new TextEncoder();
+  const [a, b] = await Promise.all([crypto.subtle.digest('SHA-256', enc.encode(key)), crypto.subtle.digest('SHA-256', enc.encode(env.INQUIRY_TEST_KEY))]);
+  return crypto.subtle.timingSafeEqual(a, b);
+}
 
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { 'content-type': 'application/json', 'cache-control': 'no-store' } });
@@ -42,7 +63,10 @@ async function handleInquiry(request, env) {
     return json({ ok: false, error: 'email_not_configured' }, 503);
   }
 
-  const subject = oneLine('Bear Club Collective inquiry: ' + f.topic, 200);
+  const test = await isTest(request, env);
+  // A test key that doesn't match is refused, so a mistyped key never emails sales.
+  if (!test && request.headers.get('x-test-key')) return json({ ok: false, error: 'bad_test_key' }, 403);
+  const subject = oneLine((test ? '[TEST] ' : '') + 'Bear Club Collective inquiry: ' + f.topic, 200);
   const rows = [['Name', f.name], ['Company', f.company], ['Email', f.email], ['Phone', f.phone], ['Topic', f.topic]].filter((r) => r[1]);
   const text = [...rows.map(([k, v]) => k + ': ' + v), '', f.message, '', 'Reply to this email to answer ' + f.name + ' directly.', 'Sent from the Bear Club Collective website contact form.'].join('\n');
   const html =
@@ -55,7 +79,7 @@ async function handleInquiry(request, env) {
 
   try {
     await env.EMAIL.send({
-      to: env.INQUIRY_TO.split(',').map((s) => s.trim()).filter(Boolean),
+      to: (test ? env.INQUIRY_TEST_TO : env.INQUIRY_TO).split(',').map((s) => s.trim()).filter(Boolean),
       from: { email: env.INQUIRY_FROM, name: 'Bear Club Collective Website' },
       replyTo: { email: f.email, name: f.name },
       subject,
@@ -66,5 +90,5 @@ async function handleInquiry(request, env) {
     console.error('inquiry email failed', e && e.message);
     return json({ ok: false, error: 'send_failed' }, 502);
   }
-  return json({ ok: true });
+  return json({ ok: true, test });
 }
