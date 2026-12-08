@@ -1,4 +1,4 @@
-// Bear Club Collective: serves public/ as static assets and handles the contact form's POST /api/inquiry.
+// The Bear Club & Friends Collective: serves public/ as static assets and handles the contact form's POST /api/inquiry.
 // Each inquiry is emailed to INQUIRY_TO from INQUIRY_FROM through the Cloudflare Email Service
 // `send_email` binding named EMAIL, with Reply-To set to the visitor so sales can answer directly.
 
@@ -66,12 +66,12 @@ async function handleInquiry(request, env) {
   const test = await isTest(request, env);
   // A test key that doesn't match is refused, so a mistyped key never emails sales.
   if (!test && request.headers.get('x-test-key')) return json({ ok: false, error: 'bad_test_key' }, 403);
-  const subject = oneLine((test ? '[TEST] ' : '') + 'Bear Club Collective inquiry: ' + f.topic, 200);
+  const subject = oneLine((test ? '[TEST] ' : '') + 'The Bear Club & Friends Collective inquiry: ' + f.topic, 200);
   const rows = [['Name', f.name], ['Company', f.company], ['Email', f.email], ['Phone', f.phone], ['Topic', f.topic]].filter((r) => r[1]);
-  const text = [...rows.map(([k, v]) => k + ': ' + v), '', f.message, '', 'Reply to this email to answer ' + f.name + ' directly.', 'Sent from the Bear Club Collective website contact form.'].join('\n');
+  const text = [...rows.map(([k, v]) => k + ': ' + v), '', f.message, '', 'Reply to this email to answer ' + f.name + ' directly.', 'Sent from The Bear Club & Friends Collective website contact form.'].join('\n');
   const html =
     '<div style="font-family:-apple-system,Segoe UI,Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;padding:16px">' +
-    '<h1 style="font-size:20px;margin:0 0 12px;color:#1f2a4a">New Bear Club Collective inquiry</h1>' +
+    '<h1 style="font-size:20px;margin:0 0 12px;color:#1f2a4a">New Bear Club &amp; Friends Collective inquiry</h1>' +
     '<table role="presentation" style="border-collapse:collapse">' +
     rows.map(([k, v]) => '<tr><td style="padding:4px 12px 4px 0;color:#6b6b76;font-size:13px">' + esc(k) + '</td><td style="padding:4px 0;font-size:15px">' + esc(v) + '</td></tr>').join('') +
     '</table><p style="white-space:pre-wrap;font-size:15px;line-height:1.5;border-top:1px solid #e6e6ea;padding-top:12px;margin-top:12px">' + esc(f.message) + '</p>' +
@@ -80,7 +80,7 @@ async function handleInquiry(request, env) {
   try {
     await env.EMAIL.send({
       to: (test ? env.INQUIRY_TEST_TO : env.INQUIRY_TO).split(',').map((s) => s.trim()).filter(Boolean),
-      from: { email: env.INQUIRY_FROM, name: 'Bear Club Collective Website' },
+      from: { email: env.INQUIRY_FROM, name: 'The Bear Club & Friends Collective' },
       replyTo: { email: f.email, name: f.name },
       subject,
       text,
