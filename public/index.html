@@ -101,6 +101,8 @@ nav .btn{min-height:44px;padding:0 18px;font-size:16px}
 .bear{background:var(--sun2);border:2px solid var(--ink);border-radius:24px;padding:20px;display:grid;grid-template-columns:120px minmax(0,1fr);gap:16px;align-items:center;transition:transform .2s}
 .bear:hover{transform:rotate(-1deg) translateY(-4px)}
 .bear img{width:120px;height:150px;object-fit:contain;background:#fff;border-radius:16px;padding:6px}
+:root{--figural-bear-bg:#e3f4e9}
+.bear--figural img{background:var(--figural-bear-bg)}
 /* lineup */
 .lineup{background:var(--pool2)}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
@@ -230,7 +232,7 @@ footer .ph{background:transparent;color:#ffd0e0}
         <p>Our namesake. Big 22 ounce plastic tumblers for everyday sipping.</p>
       </div>
       <div class="bears">
-        <div class="bear">
+        <div class="bear bear--figural">
           <img src="img/bear-figural.png" alt="Figural Bear plastic tumbler with green knit-cap lid and striped straw">
           <div><h3>Figural Bear</h3><p class="sku">22 oz plastic tumbler. Item DMW0077</p></div>
         </div>
@@ -340,7 +342,7 @@ footer .ph{background:transparent;color:#ffd0e0}
   const items=[
     ...lines.sp.c.map(c=>({f:'sp',n:c[0]+' Sunny Pup',sku:c[4],src:c[3],bg:c[2]})),
     ...lines.bd.c.map(c=>({f:'bd',n:c[0]+' Bandana Dog',sku:c[4],src:c[3],bg:c[2]})),
-    {f:'bear',n:'Figural Bear',sku:'DMW0077',src:'img/bear-figural.png',bg:'#fff3c4'},
+    {f:'bear',n:'Figural Bear',sku:'DMW0077',src:'img/bear-figural.png',bg:'var(--figural-bear-bg)'},
     {f:'bear',n:'Duck Bear',sku:'DMW0078',src:'img/bear-duck.png',bg:'#fff3c4'}
   ];
   const grid=document.getElementById('grid');
