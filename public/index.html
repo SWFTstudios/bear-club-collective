@@ -231,11 +231,11 @@ footer .ph{background:transparent;color:#ffd0e0}
       </div>
       <div class="bears">
         <div class="bear">
-          <img src="img/bear-figural-thumb.webp" alt="Figural Bear plastic tumbler with green knit-cap lid and striped straw">
+          <img src="img/bear-figural.png" alt="Figural Bear plastic tumbler with green knit-cap lid and striped straw">
           <div><h3>Figural Bear</h3><p class="sku">22 oz plastic tumbler. Item DMW0077</p></div>
         </div>
         <div class="bear">
-          <img src="img/bear-duck-thumb.webp" alt="Duck Bear plastic tumbler with yellow knit-cap lid and striped straw">
+          <img src="img/bear-duck.png" alt="Duck Bear plastic tumbler with yellow knit-cap lid and striped straw">
           <div><h3>Duck Bear</h3><p class="sku">22 oz plastic tumbler. Item DMW0078</p></div>
         </div>
       </div>
@@ -340,8 +340,8 @@ footer .ph{background:transparent;color:#ffd0e0}
   const items=[
     ...lines.sp.c.map(c=>({f:'sp',n:c[0]+' Sunny Pup',sku:c[4],src:c[3],bg:c[2]})),
     ...lines.bd.c.map(c=>({f:'bd',n:c[0]+' Bandana Dog',sku:c[4],src:c[3],bg:c[2]})),
-    {f:'bear',n:'Figural Bear',sku:'DMW0077',src:'img/bear-figural-thumb.webp',bg:'#fff3c4'},
-    {f:'bear',n:'Duck Bear',sku:'DMW0078',src:'img/bear-duck-thumb.webp',bg:'#fff3c4'}
+    {f:'bear',n:'Figural Bear',sku:'DMW0077',src:'img/bear-figural.png',bg:'#fff3c4'},
+    {f:'bear',n:'Duck Bear',sku:'DMW0078',src:'img/bear-duck.png',bg:'#fff3c4'}
   ];
   const grid=document.getElementById('grid');
   grid.innerHTML=items.map(it=>'<div class="card" data-f="'+it.f+'"><div class="pic" style="--c:'+it.bg+'"><img loading="lazy" src="'+it.src+'" alt="'+it.n+' tumbler"></div><h3>'+it.n+'</h3><p>Item '+it.sku+'</p></div>').join('');
