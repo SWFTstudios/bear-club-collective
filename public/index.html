@@ -6,6 +6,20 @@
 <title>Bear Club Collective</title>
 <meta name="claude:search" content="A one-page brand landing page for Bear Club Collective, a line of figural character tumblers shaped like puppies, bears and a duck bear. Visitors watch the pups bob in a pool hero, switch tumbler colors, browse the full lineup with item numbers, and send an inquiry to the sales team through a contact form beside a club membership card. Bright pool-party pastels with a rounded, playful wordmark, like a kids' clubhouse or a toy brand site.">
 <meta name="description" content="Bear Club Collective makes figural glass and plastic tumblers with lids and straws: Sunny Pup, Bandana Dog and bear tumblers.">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="The Bear Club &amp; Friends Collective">
+<meta property="og:title" content="Bear Club Collective">
+<meta property="og:description" content="Bear Club Collective makes figural glass and plastic tumblers with lids and straws: Sunny Pup, Bandana Dog and bear tumblers.">
+<meta property="og:image" content="https://bearclubcollective.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Bear Club &amp; Friends Collective logo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://bearclubcollective.com/og-image.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
@@ -38,8 +52,8 @@ html{scroll-behavior:smooth;scroll-padding-top:84px}
 nav{position:sticky;top:0;z-index:5;background:var(--sun);border-bottom:2px solid var(--ink)}
 nav .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:12px max(5vw,16px)}
 .logo{display:flex;align-items:center;gap:10px;font-size:24px;font-weight:700;text-decoration:none;margin-right:auto}
-.logo svg{width:42px;height:42px;flex:none;transition:transform .3s}
-.logo:hover svg{transform:rotate(-12deg) scale(1.08)}
+.logo img{height:52px;width:auto;display:block;transition:transform .3s}
+.logo:hover img{transform:rotate(-3deg) scale(1.05)}
 nav ul{display:flex;gap:22px;list-style:none;margin:0;padding:0;font:600 16px Fredoka,sans-serif}
 nav ul a{text-decoration:none;padding:10px 0;background:linear-gradient(var(--pink),var(--pink)) 0 85%/0 3px no-repeat;transition:background-size .2s}
 nav ul a:hover{background-size:100% 3px}
@@ -145,7 +159,8 @@ input:focus,select:focus,textarea:focus{border-color:var(--ink);outline:none;box
 button[disabled]{opacity:.6;cursor:wait}
 footer{background:var(--ink);color:#fff;padding:40px max(5vw,16px)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;font-size:15px}
-footer .logo{font-size:20px;margin:0}
+footer .logo{margin:0}
+footer .logo img{height:64px;filter:brightness(0) invert(1)}
 footer .ph{background:transparent;color:#ffd0e0}
 .js .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
 .js .reveal.in{opacity:1;transform:none}
@@ -160,8 +175,7 @@ footer .ph{background:transparent;color:#ffd0e0}
 <nav aria-label="Main">
   <div class="wrap">
     <a class="logo" href="#top" aria-label="Bear Club Collective home">
-      <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="11" cy="12" r="8" fill="#1f2a4a"/><circle cx="37" cy="12" r="8" fill="#1f2a4a"/><circle cx="24" cy="27" r="18" fill="#1f2a4a"/><circle cx="11" cy="12" r="3.5" fill="#ff5d93"/><circle cx="37" cy="12" r="3.5" fill="#ff5d93"/><ellipse cx="24" cy="32" rx="8" ry="6" fill="#ffe07a"/><circle cx="17" cy="24" r="2.2" fill="#fff"/><circle cx="31" cy="24" r="2.2" fill="#fff"/><ellipse cx="24" cy="30" rx="3" ry="2.2" fill="#1f2a4a"/></svg>
-      Bear Club Collective
+      <img src="img/logo-black.png" width="570" height="350" alt="The Bear Club &amp; Friends Collective">
     </a>
     <ul>
       <li><a href="#collection">Collection</a></li>
@@ -310,7 +324,7 @@ footer .ph{background:transparent;color:#ffd0e0}
 
 <footer>
   <div class="wrap">
-    <span class="logo">Bear Club Collective</span>
+    <span class="logo"><img src="img/logo-black.png" width="570" height="350" alt="The Bear Club &amp; Friends Collective"></span>
     <span>&copy; 2026 Bear Club Collective. All rights reserved.</span>
   </div>
 </footer>
